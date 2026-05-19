@@ -328,6 +328,101 @@
                 font-size: 28px;
             }
         }
+
+        .success-popup{
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .success-box{
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            width: 350px;
+            animation: popUp 0.5s ease;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .success-box h2{
+            margin-top: 20px;
+            color: #ff6b9d;
+            font-size: 30px;
+        }
+
+        .success-box p{
+            margin: 15px 0 25px;
+            color: #666;
+        }
+
+        .success-box button{
+            background: linear-gradient(135deg, #ff6b9d, #ffa726);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .checkmark-circle{
+            width: 100px;
+            height: 100px;
+            background: #4ade80;
+            border-radius: 50%;
+            margin: auto;
+            position: relative;
+            animation: bounce 0.6s ease;
+        }
+
+        .checkmark{
+            width: 25px;
+            height: 50px;
+            border-right: 6px solid white;
+            border-bottom: 6px solid white;
+            position: absolute;
+            left: 35px;
+            top: 18px;
+            transform: rotate(45deg);
+        }
+
+        @keyframes popUp{
+            from{
+                transform: scale(0.5);
+                opacity:0;
+            }
+            to{
+                transform: scale(1);
+                opacity:1;
+            }
+        }
+
+        @keyframes fadeIn{
+            from{
+                opacity:0;
+            }
+            to{
+                opacity:1;
+            }
+        }
+
+        @keyframes bounce{
+            0%{
+                transform: scale(0);
+            }
+            70%{
+                transform: scale(1.1);
+            }
+            100%{
+                transform: scale(1);
+            }
+        }
     </style>
 </head>
 <body>
@@ -343,8 +438,8 @@
             <!-- Order Details -->
             <div class="order-details">
                 <div class="order-code">Simpan Code Order ini</div>
-                <div class="order-code">ORDER{{ $order->order_code }}</div>
-                <div class="order-total">Rp Rp {{ number_format($order->total_price, 0, ',', '.') }}</div>
+                <div class="order-code">{{ $order->order_code }}</div>
+                <div class="order-total">Rp {{ number_format($order->total_price, 0, ',', '.') }}</div>
             </div>
 
             <!-- Bank Info -->
@@ -395,14 +490,28 @@
         </div>
     </div>
 </div>
+<div class="success-popup" id="successPopup">
+    <div class="success-box">
+        <div class="checkmark-circle">
+            <div class="checkmark"></div>
+        </div>
+
+        <h2>Pesanan Berhasil 🎉</h2>
+        <p>Bukti pembayaran berhasil diupload</p>
+
+        <button onclick="closePopup()">OK</button>
+    </div>
+</div>
 
 <script>
     const fileInput = document.getElementById('fileInput');
     const filePreview = document.getElementById('filePreview');
     const uploadBtn = document.getElementById('uploadBtn');
+    const form = document.querySelector('form');
 
     fileInput.addEventListener('change', function(e) {
         const file = e.target.files[0];
+
         if (file) {
             const fileName = file.name;
             const fileSize = (file.size / 1024 / 1024).toFixed(2);
@@ -411,15 +520,30 @@
                 ✅ <strong>${fileName}</strong><br>
                 📏 Ukuran: ${fileSize} MB
             `;
+
             filePreview.style.display = 'block';
+
             uploadBtn.disabled = false;
             uploadBtn.style.opacity = '1';
             uploadBtn.style.cursor = 'pointer';
-        } else {
-            filePreview.style.display = 'none';
-            uploadBtn.disabled = true;
         }
     });
+
+    form.addEventListener('submit', function(e){
+
+        e.preventDefault();
+
+        document.getElementById('successPopup').style.display = 'flex';
+
+        setTimeout(() => {
+            form.submit();
+        }, 2000);
+
+    });
+
+    function closePopup(){
+        document.getElementById('successPopup').style.display = 'none';
+    }
 </script>
 
 </body>

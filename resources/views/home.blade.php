@@ -288,7 +288,7 @@
 
     <!-- NAVBAR -->
     <div class="navbar">
-        <h2>🍡 DimsumKu</h2>
+        <h2>🥟 DimsumKu</h2>
         <a href="/cek-pesanan" class="btn-cart">Cek Pesanan</a>
         <a href="/cart" class="btn-cart">🛒 Keranjang ({{ $cartCount ?? 0 }})</a>
     </div>
